@@ -3,6 +3,7 @@ import './App.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getAllHotels } from './services/hotelService';
+import { getHotelImage } from './utils/hotelImages';
 
 function App() {
   // Hotel data and API states
@@ -209,11 +210,7 @@ function App() {
 
                 <div className="hotel-image">
                   <img
-                    src={
-                      hotel.id === 2
-                        ? 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900'
-                        : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900'
-                    }
+                    src={getHotelImage(hotel.location)}
                     alt={hotel.name}
                   />
 

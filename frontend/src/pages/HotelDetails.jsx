@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { getHotelById } from '../services/hotelService';
 import { getAllRooms } from '../services/roomService';
 import '../App.css';
+import { getHotelImage, getRoomImage } from '../utils/hotelImages';
 
 function HotelDetails() {
   const { id } = useParams();
@@ -75,11 +76,7 @@ function HotelDetails() {
 
       <section className="details-hero">
         <img
-          src={
-            hotel.id === 2
-              ? 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600'
-              : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600'
-          }
+          src={getHotelImage(hotel.location)}
           alt={hotel.name}
         />
 
@@ -127,7 +124,7 @@ function HotelDetails() {
               {rooms.map((room) => (
                 <article className="details-room-card" key={room.id}>
                   <img
-                    src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900"
+                    src={getRoomImage(room.roomType)}
                     alt={`${room.roomType} room`}
                   />
 
