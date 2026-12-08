@@ -190,51 +190,68 @@ function HotelOwnerDashboard() {
                                     </span>
                                 </div>
 
-                                <div className="owner-order-details">
-                                    <p>
-                                        <strong>Food:</strong>{' '}
-                                        {order.foodName}
-                                    </p>
+                                
+<div className="owner-order-details">
 
-                                    <p>
-                                        <strong>Quantity:</strong>{' '}
-                                        {order.quantity}
-                                    </p>
+    <div className="owner-order-items">
+        <strong>Ordered Items:</strong>
 
-                                    <p>
-                                        <strong>Booking:</strong>{' '}
-                                        #{order.bookingId}
-                                    </p>
+        {order.items?.length > 0 ? (
+            order.items.map((item, index) => (
+                    <div
+                        className="owner-order-item"
+                        key={item.foodOrderItemId ?? `${item.hotelFoodMenuId}-${index}`}
+                    >
+                        <p>
+                            <strong>{item.foodName}</strong>
+                        </p>
 
-                                    <p>
-                                        <strong>Serving Date:</strong>{' '}
-                                        {order.servingDate}
-                                    </p>
+                        <p>
+                            Quantity: {item.quantity}
+                        </p>
 
-                                    <p>
-                                        <strong>Unit Price:</strong>{' '}
-                                        ₹{order.unitPrice}
-                                    </p>
+                        <p>
+                            Unit Price: ₹{item.unitPrice}
+                        </p>
 
-                                    <p>
-                                        <strong>Total:</strong>{' '}
-                                        ₹{order.totalPrice}
-                                    </p>
+                        <p>
+                            Item Total: ₹{item.totalPrice}
+                        </p>
+                    </div>
+                ))
+            ) : (
+                <p>No food items found.</p>
+            )}
+        </div>
 
-                                    <p>
-                                        <strong>Instructions:</strong>{' '}
-                                        {order.specialInstructions || 'None'}
-                                    </p>
+        <hr />
 
-                                    <p>
-                                        <strong>Ordered At:</strong>{' '}
-                                        {order.createdAt
-                                            ? new Date(
-                                                order.createdAt
-                                            ).toLocaleString()
-                                            : 'N/A'}
-                                    </p>
-                                </div>
+        <p>
+            <strong>Booking:</strong> #{order.bookingId}
+        </p>
+
+        <p>
+            <strong>Serving Date:</strong> {order.servingDate}
+        </p>
+
+        <p>
+            <strong>Order Total:</strong> ₹{order.totalPrice}
+        </p>
+
+        <p>
+            <strong>Instructions:</strong>{' '}
+            {order.specialInstructions || 'None'}
+        </p>
+
+        <p>
+            <strong>Ordered At:</strong>{' '}
+            {order.createdAt
+                ? new Date(order.createdAt).toLocaleString()
+                : 'N/A'}
+        </p>
+
+    </div>
+
 
                                 <div className="owner-order-actions">
                                     {order.status === 'PENDING' && (
