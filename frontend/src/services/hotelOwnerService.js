@@ -1,5 +1,7 @@
 
-const API_BASE_URL = 'http://localhost:8080/api/hotel-owner';
+const API_BASE_URL = `${
+    import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+}/hotel-owner`;
 
 export async function hotelOwnerLogin(credentials) {
     const response = await fetch(

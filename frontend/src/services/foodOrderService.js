@@ -1,5 +1,7 @@
 
-const API_BASE_URL = 'http://localhost:8080/api/food-orders';
+const API_BASE_URL = `${
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api'
+}/food-orders`;
 
 function createApiError(message, status) {
   const error = new Error(message);
