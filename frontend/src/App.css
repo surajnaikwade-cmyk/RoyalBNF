@@ -1053,6 +1053,13 @@ button:disabled { opacity: .55; cursor: not-allowed; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 13px 18px;
 }
+.owner-order-details > hr {
+    grid-column: 1 / -1;
+    width: 100%;
+    border: 0;
+    border-top: 1px solid #eee7db;
+    margin: 8px 0;
+}
 
 .owner-order-details p {
     margin: 0;
