@@ -1781,3 +1781,75 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .food-order-success { padding: 18px 14px; gap: 12px; }
   .food-order-success h3 { font-size: 20px; }
 }
+
+/* ==========================================
+   ROYAL BNF - MOBILE DARK MODE VISIBILITY FIX
+   Preserve original luxury light theme
+========================================== */
+
+/* Prevent automatic browser dark-mode color conversion */
+html {
+    color-scheme: only light;
+}
+
+body,
+.website {
+    background-color: #fbfaf7;
+    color: #24372e;
+}
+
+/* Handpicked for You heading */
+.section-heading h2 {
+    color: #24372e;
+    opacity: 1;
+    -webkit-text-fill-color: #24372e;
+}
+
+/* Royal BNF Promise heading */
+.about-section h2 {
+    color: #24372e;
+    opacity: 1;
+    -webkit-text-fill-color: #24372e;
+}
+
+/* Preserve champagne gold highlighted text */
+.about-section h2 em {
+    color: #b3945d;
+    -webkit-text-fill-color: #b3945d;
+    opacity: 1;
+}
+
+/* Keep supporting paragraphs readable */
+.section-heading p,
+.about-section p {
+    color: #747d75;
+    opacity: 1;
+}
+
+/* Maintain original colors on dark-mode devices */
+@media (prefers-color-scheme: dark) {
+
+    html,
+    body,
+    .website {
+        background-color: #fbfaf7;
+        color: #24372e;
+    }
+
+    .section-heading h2,
+    .about-section h2 {
+        color: #24372e;
+        -webkit-text-fill-color: #24372e;
+        opacity: 1;
+    }
+
+    .about-section h2 em {
+        color: #b3945d;
+        -webkit-text-fill-color: #b3945d;
+    }
+
+    .section-heading p,
+    .about-section p {
+        color: #747d75;
+    }
+}
